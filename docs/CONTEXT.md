@@ -88,7 +88,8 @@ main.py  (subprocessos em sequência; estado em arquivos JSON em evaluation/resu
 - **Raciocínio:** regras determinísticas RC1–RC6 decidem o status de critérios antes do caminho original: RC1 observabilidade (L1–L3, L5, BP9, SI9, SI10, SI15, SE4 → `nao_avaliado` com motivo de QoC); RC5 contexto do exercício (P1–P5, BP6, SI11, SE3); RC6 caminhos no grafo de sequência (SI6, SI7, BP3, L4); RC2–RC4 entram pela visão estrutural entregue ao resolvedor original.
 - **Disseminação:** `BPMNContext.json` ao lado das evidências; o Agente 2 recebe o resumo no prompt (`--context`). Não muda status, penalidade nem limiar. Observações decididas pelo contexto começam com `[Modelo de contexto · RCn]`.
 - Só há metadados do exercício P1. As regras RC5 dependem de metadados por exercício (Fase 0).
-- `claude-sonnet-4-5` foi aposentado em 2026-11-30 e modelos novos recusam `temperature`: `LLM_OMIT_TEMPERATURE=1` deixa de enviá-lo (B18).
+- Avaliação sem × com o módulo em `evaluation/contexto/` (gabarito, execuções, `comparar.py`, `resultados.md`). Lote incompleto (B19).
+- `claude-sonnet-4-5` foi aposentado em 2026-11-30 e modelos novos recusam `temperature`: `LLM_OMIT_TEMPERATURE=1` deixa de enviá-lo (B18). `LLM_MAX_TOKENS` define o limite de saída quando o agente não o fixa; com o padrão de 4096, a resposta do Agente 2 era truncada nos últimos critérios.
 
 ### Agente 2 — Validador (`agents/agent2_evaluator/`)
 

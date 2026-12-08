@@ -1,0 +1,70 @@
+{
+  "final_grade": 10.0,
+  "category_grades": [
+    {
+      "category": "syntax",
+      "weight": 0.3,
+      "max_score": 3.0,
+      "penalty": 0,
+      "score": 3.0
+    },
+    {
+      "category": "proposal",
+      "weight": 0.2,
+      "max_score": 2.0,
+      "penalty": 0,
+      "score": 2.0
+    },
+    {
+      "category": "semantics",
+      "weight": 0.2,
+      "max_score": 2.0,
+      "penalty": 0,
+      "score": 2.0
+    },
+    {
+      "category": "best_practices",
+      "weight": 0.2,
+      "max_score": 2.0,
+      "penalty": 0,
+      "score": 2.0
+    },
+    {
+      "category": "readability",
+      "weight": 0.1,
+      "max_score": 1.0,
+      "penalty": 0,
+      "score": 1.0
+    }
+  ],
+  "feedback_items": [],
+  "strengths": [
+    "O conector “fluxo de sequência” está sendo utilizado apenas entre raias?",
+    "Os desvios (Gateway) estão sendo conectados pelo conector fluxo de sequência (linha constante)?",
+    "Evento de início foi inserido para cada piscina?",
+    "Evento final foi inserido para cada piscina?",
+    "Existe apenas um evento inicial na piscina?",
+    "Evento de término estabelecido quando o fluxo é interrompido por alguma inconsistência ou em algum fluxo alternativo?",
+    "Os desvios (Gateway) possuem mais de um fluxo?",
+    "O tipo de cada evento está correto?",
+    "Cada raia possui o seu respectivo responsável?",
+    "As tarefas estão associadas a apenas uma raia?",
+    "As tarefas esperadas para o processo foram modeladas?",
+    "Os atores esperados para o processo foram modelados?",
+    "Os eventos esperados foram modelados?",
+    "Os gateways esperados para o processo foram modelados?",
+    "Todas as tarefas estão sendo conectadas com o restante do processo por meio dos objetos de conexão?",
+    "Todas as tarefas possuem apenas um fluxo de saída?",
+    "Todas as tarefas representam ações? (há ausência de tarefa que representa um resultado?)",
+    "Evento de início e fim possuem rótulo?",
+    "Os desvios (Gateway) exclusivos possuem rótulo com a decisão a ser tomada?",
+    "Os gateways possuem uma convergência quando aplicável?",
+    "As tarefas possuem um substantivo e estão no infinitivo?",
+    "As descrições das tarefas estão escritas com uma descrição breve e objetiva?",
+    "O nome da piscina corresponde ao nome do processo?",
+    "Os nomes das tarefas não estão escritas em forma de siglas ou abreviaturas?",
+    "As tarefas redundantes foram excluídas?",
+    "Todos os elementos estão conectados?"
+  ],
+  "student_report": "# Relatório de Avaliação: Modelagem do Processo de Recrutamento e Seleção\n\nParabéns! Seu modelo obteve a nota máxima. Ele atendeu a todos os critérios de sintaxe, proposta, semântica, boas práticas e legibilidade. Você representou o processo de forma completa e coerente com o enunciado, e a avaliação não identificou nenhum erro.\n\n## Resultado\n\n| Categoria | Peso | Penalidade | Nota | Máximo |\n|---|---|---|---|---|\n| syntax | 30% | -0.00 | 3.00 | 3.00 |\n| proposal | 20% | -0.00 | 2.00 | 2.00 |\n| semantics | 20% | -0.00 | 2.00 | 2.00 |\n| best_practices | 20% | -0.00 | 2.00 | 2.00 |\n| readability | 10% | -0.00 | 1.00 | 1.00 |\n\n**Nota final: 10.00 / 10**\n\n## Pontos a melhorar\n\nNenhum erro foi identificado na sua modelagem, então não há correções obrigatórias. Em trabalhos futuros, vale continuar aplicando as mesmas práticas e revisar o modelo antes de entregá-lo.\n\n## O que você acertou\n\n**Estrutura e sintaxe**\n- Você usou o fluxo de sequência apenas dentro de cada raia, e os gateways estão conectados por esse mesmo tipo de conector.\n- Cada piscina tem um único evento de início e um evento de fim. Você também encerrou o fluxo com eventos de término nos caminhos alternativos ou interrompidos por alguma inconsistência.\n- Os tipos de evento estão corretos.\n- Os gateways têm mais de um fluxo de saída e, quando aplicável, uma convergência.\n- Todos os elementos estão conectados ao restante do processo, e cada tarefa tem apenas um fluxo de saída.\n\n**Proposta e semântica**\n- Você modelou as tarefas, os atores, os eventos e os gateways esperados para o processo.\n- Cada raia tem seu responsável, e cada tarefa está associada a apenas uma raia.\n\n**Boas práticas e legibilidade**\n- As tarefas representam ações, com um substantivo e o verbo no infinitivo. As descrições são breves e objetivas, sem siglas ou abreviaturas.\n- Você excluiu as tarefas redundantes.\n- Os eventos de início e fim têm rótulo, e os gateways exclusivos trazem a decisão a ser tomada.\n- O nome da piscina corresponde ao nome do processo.\n\n## Considerações finais\n\nSeu trabalho mostra domínio da notação BPMN e atenção aos detalhes. Continue com esse cuidado ao modelar processos mais complexos, por exemplo com múltiplas piscinas e troca de mensagens. Bom trabalho!"
+}

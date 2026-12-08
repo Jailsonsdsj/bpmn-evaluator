@@ -1,0 +1,70 @@
+{
+  "exercicio": {
+    "id": "P1",
+    "processo": "Recrutamento e Seleção",
+    "tipos_elemento_esperados": [
+      "tarefas",
+      "eventos",
+      "piscina e raias dos atores",
+      "gateways"
+    ],
+    "atividades": [
+      "Enviar pedido de contratação",
+      "Reunir com o gestor para detalhar o perfil",
+      "Divulgar a vaga",
+      "Triar os currículos",
+      "Entrevistar os candidatos",
+      "Selecionar o candidato",
+      "Enviar a oferta",
+      "Considerar o próximo candidato",
+      "Integrar e treinar o novo funcionário"
+    ],
+    "atores": [
+      "Gestor do departamento",
+      "Recursos Humanos"
+    ],
+    "eventos": [
+      "Necessidade de contratação (inicio)",
+      "Resposta do candidato à oferta (intermediario)",
+      "Candidato descartado na triagem (fim_alternativo)",
+      "Funcionário contratado e integrado (fim)"
+    ],
+    "decisoes": [
+      "Resultado da triagem",
+      "Aceite da oferta"
+    ],
+    "objetos": []
+  },
+  "artefato": {
+    "ferramenta": "lucidchart",
+    "piscinas": [
+      {
+        "nome": "Processo de contratação",
+        "raias": [
+          "Gestor do departamento",
+          "Recursos Humanos"
+        ],
+        "colapsada": false
+      }
+    ],
+    "tarefas": 11,
+    "gateways": 2,
+    "eventos": 4,
+    "fluxos_sequencia": 17,
+    "fluxos_mensagem": 0,
+    "anomalias": []
+  },
+  "qoc": {
+    "tem_posicao": false,
+    "tem_raia_por_elemento": false,
+    "tem_subtipo_tarefa": false,
+    "tem_subtipo_gateway": false,
+    "tem_tipo_de_fluxo": true,
+    "alertas": [
+      "Sem coordenadas: cruzamento de linhas, ordem dos atores, orientação e disposição são inobserváveis.",
+      "Contenção só por piscina: a raia de cada elemento é inobservável.",
+      "Classe de tarefa genérica: o tipo da tarefa (usuário, serviço etc.) é inobservável.",
+      "Classe de gateway genérica: o tipo do gateway (exclusivo, paralelo etc.) é inobservável."
+    ]
+  }
+}

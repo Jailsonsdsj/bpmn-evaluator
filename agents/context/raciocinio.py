@@ -128,7 +128,7 @@ def _rc5(codigo: str, p: PacoteContexto) -> Resultado | None:
         if falta:
             return Resultado("nao_cumprido", f"{base}: {tipo} esperados ausentes: {', '.join(falta)}. "
                              f"Encontrados: {', '.join(ok) or 'nenhum'}.", "RC5", tipo)
-        return Resultado("cumprido", f"{base}: todos os {len(itens)} {tipo} esperados foram modelados "
+        return Resultado("cumprido", f"{base}: {tipo} esperados modelados, {len(itens)} de {len(itens)} "
                          f"({', '.join(ok)}).", "RC5", tipo)
 
     if codigo == "P1":

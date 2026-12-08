@@ -123,7 +123,9 @@ Branch `feat/modelo-contexto`. Módulo `agents/context/`, ligado por `--contexto
 - [x] **BC5** Metadados do exercício P1 (`evaluation/dataset/contexto/P1.json`) e testes (`agents/context/test_context.py`).
 - [x] **BC6** Medição antes × depois contra o gabarito (`evaluation/contexto/`).
 - [ ] **BC7 (P1)** Metadados de contexto para os demais exercícios do corpus (Fase 0 da pesquisa). Sem eles, as regras RC5 não se aplicam.
-- [ ] **B18 (P0)** `claude-sonnet-4-5` foi aposentado em 2026-11-30; modelos novos recusam `temperature`. Definir o modelo padrão no `.env.example` e decidir se `LLM_OMIT_TEMPERATURE=1` vira padrão.
+- [ ] **B18 (P0)** `claude-sonnet-4-5` foi aposentado em 2026-11-30; modelos novos recusam `temperature`. Definir o modelo padrão no `.env.example` e decidir se `LLM_OMIT_TEMPERATURE=1` vira padrão. O limite efetivo de 4096 tokens truncava a resposta do Agente 2 (os últimos critérios recebiam confiança 0,001); `LLM_MAX_TOKENS` contorna, mas o padrão precisa subir ou o Agente 2 precisa dividir a chamada.
+- [ ] **B19 (P1)** Completar o lote de `evaluation/contexto/` (5 execuções por diagrama e condição) quando houver crédito: `rodar_lote.sh` e `comparar.py`.
+- [ ] **B20 (P2)** SI13 (tarefa em uma única raia) depende da raia por elemento e deveria entrar na RC1, como SI15 e SE4; o Agente 2 apontou isso nas execuções com contexto.
 
 ## Concluído
 

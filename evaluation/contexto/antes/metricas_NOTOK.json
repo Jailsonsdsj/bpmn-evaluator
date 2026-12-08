@@ -1,0 +1,335 @@
+{
+ "rotulo": "antes",
+ "diagrama": "NOTOK",
+ "execucoes": 5,
+ "consistencia_status": "38/38",
+ "amplitude_max_confianca": 0.47,
+ "acuracia_media": 0.526,
+ "acertos_medios": 20,
+ "acuracia_por_tipo": {
+  "estrutural": "12/16",
+  "semi_estrutural": "0/5",
+  "interpretativo": "8/17"
+ },
+ "falsos_erros_medios": 1,
+ "erros_reais": 9,
+ "erros_detectados_medios": 3,
+ "erros_so_sinalizados_medios": 2.8,
+ "erros_perdidos_medios": 3.2,
+ "nao_avaliado_medio": 12,
+ "sinalizados_medios": 8.6,
+ "sinalizados_sem_erro_real_medios": 5.8,
+ "notas": [
+  8.1,
+  8.1,
+  8.1,
+  8.1,
+  8.1
+ ],
+ "por_criterio": {
+  "SI1": {
+   "humano": "cumprido",
+   "tipo": "estrutural",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.9,
+   "sinalizado_em": 0
+  },
+  "SI2": {
+   "humano": "nao_aplicavel",
+   "tipo": "estrutural",
+   "status": "nao_aplicavel",
+   "status_varia": false,
+   "conf_media": 0.94,
+   "sinalizado_em": 0
+  },
+  "SI3": {
+   "humano": "cumprido",
+   "tipo": "estrutural",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.83,
+   "sinalizado_em": 0
+  },
+  "SI4": {
+   "humano": "cumprido",
+   "tipo": "estrutural",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.9,
+   "sinalizado_em": 0
+  },
+  "SI5": {
+   "humano": "cumprido",
+   "tipo": "estrutural",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.86,
+   "sinalizado_em": 0
+  },
+  "SI6": {
+   "humano": "nao_cumprido",
+   "tipo": "estrutural",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.92,
+   "sinalizado_em": 0
+  },
+  "SI7": {
+   "humano": "nao_cumprido",
+   "tipo": "semi_estrutural",
+   "status": "nao_aplicavel",
+   "status_varia": false,
+   "conf_media": 0.42,
+   "sinalizado_em": 5
+  },
+  "SI8": {
+   "humano": "cumprido",
+   "tipo": "estrutural",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.92,
+   "sinalizado_em": 0
+  },
+  "SI9": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.56,
+   "sinalizado_em": 4
+  },
+  "SI10": {
+   "humano": "cumprido",
+   "tipo": "semi_estrutural",
+   "status": "nao_avaliado",
+   "status_varia": false,
+   "conf_media": 0.83,
+   "sinalizado_em": 0
+  },
+  "SI11": {
+   "humano": "nao_cumprido",
+   "tipo": "interpretativo",
+   "status": "nao_avaliado",
+   "status_varia": false,
+   "conf_media": 0.81,
+   "sinalizado_em": 0
+  },
+  "SI12": {
+   "humano": "cumprido",
+   "tipo": "estrutural",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.9,
+   "sinalizado_em": 0
+  },
+  "SI13": {
+   "humano": "cumprido",
+   "tipo": "estrutural",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.89,
+   "sinalizado_em": 0
+  },
+  "SI15": {
+   "humano": "cumprido",
+   "tipo": "estrutural",
+   "status": "nao_avaliado",
+   "status_varia": false,
+   "conf_media": 0.85,
+   "sinalizado_em": 0
+  },
+  "P1": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.69,
+   "sinalizado_em": 2
+  },
+  "P2": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.72,
+   "sinalizado_em": 2
+  },
+  "P3": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.65,
+   "sinalizado_em": 2
+  },
+  "P4": {
+   "humano": "nao_aplicavel",
+   "tipo": "interpretativo",
+   "status": "nao_avaliado",
+   "status_varia": false,
+   "conf_media": 0.81,
+   "sinalizado_em": 0
+  },
+  "P5": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.68,
+   "sinalizado_em": 2
+  },
+  "SE1": {
+   "humano": "nao_cumprido",
+   "tipo": "estrutural",
+   "status": "nao_cumprido",
+   "status_varia": false,
+   "conf_media": 0.91,
+   "sinalizado_em": 0
+  },
+  "SE2": {
+   "humano": "nao_cumprido",
+   "tipo": "estrutural",
+   "status": "nao_cumprido",
+   "status_varia": false,
+   "conf_media": 0.91,
+   "sinalizado_em": 0
+  },
+  "SE3": {
+   "humano": "nao_cumprido",
+   "tipo": "interpretativo",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.5,
+   "sinalizado_em": 4
+  },
+  "SE4": {
+   "humano": "cumprido",
+   "tipo": "semi_estrutural",
+   "status": "nao_avaliado",
+   "status_varia": false,
+   "conf_media": 0.84,
+   "sinalizado_em": 0
+  },
+  "BP1": {
+   "humano": "nao_cumprido",
+   "tipo": "estrutural",
+   "status": "nao_cumprido",
+   "status_varia": false,
+   "conf_media": 0.92,
+   "sinalizado_em": 0
+  },
+  "BP2": {
+   "humano": "cumprido",
+   "tipo": "semi_estrutural",
+   "status": "nao_avaliado",
+   "status_varia": false,
+   "conf_media": 0.64,
+   "sinalizado_em": 2
+  },
+  "BP3": {
+   "humano": "cumprido",
+   "tipo": "estrutural",
+   "status": "nao_cumprido",
+   "status_varia": false,
+   "conf_media": 0.87,
+   "sinalizado_em": 0
+  },
+  "BP4": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.56,
+   "sinalizado_em": 3
+  },
+  "BP5": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.56,
+   "sinalizado_em": 3
+  },
+  "BP6": {
+   "humano": "nao_cumprido",
+   "tipo": "semi_estrutural",
+   "status": "nao_avaliado",
+   "status_varia": false,
+   "conf_media": 0.85,
+   "sinalizado_em": 0
+  },
+  "BP7": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.57,
+   "sinalizado_em": 3
+  },
+  "BP8": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "nao_avaliado",
+   "status_varia": false,
+   "conf_media": 0.62,
+   "sinalizado_em": 2
+  },
+  "BP9": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "nao_aplicavel",
+   "status_varia": false,
+   "conf_media": 0.53,
+   "sinalizado_em": 4
+  },
+  "BP10": {
+   "humano": "cumprido",
+   "tipo": "estrutural",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.85,
+   "sinalizado_em": 0
+  },
+  "L1": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "nao_avaliado",
+   "status_varia": false,
+   "conf_media": 0.85,
+   "sinalizado_em": 0
+  },
+  "L2": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "nao_avaliado",
+   "status_varia": false,
+   "conf_media": 0.84,
+   "sinalizado_em": 0
+  },
+  "L3": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "nao_avaliado",
+   "status_varia": false,
+   "conf_media": 0.85,
+   "sinalizado_em": 0
+  },
+  "L4": {
+   "humano": "nao_cumprido",
+   "tipo": "estrutural",
+   "status": "cumprido",
+   "status_varia": false,
+   "conf_media": 0.25,
+   "sinalizado_em": 5
+  },
+  "L5": {
+   "humano": "cumprido",
+   "tipo": "interpretativo",
+   "status": "nao_avaliado",
+   "status_varia": false,
+   "conf_media": 0.77,
+   "sinalizado_em": 0
+  }
+ }
+}

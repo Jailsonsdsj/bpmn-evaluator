@@ -1,0 +1,134 @@
+{
+  "final_grade": 7.05,
+  "category_grades": [
+    {
+      "category": "syntax",
+      "weight": 0.3,
+      "max_score": 3.0,
+      "penalty": 0.6,
+      "score": 2.4
+    },
+    {
+      "category": "proposal",
+      "weight": 0.2,
+      "max_score": 2.0,
+      "penalty": 0,
+      "score": 2.0
+    },
+    {
+      "category": "semantics",
+      "weight": 0.2,
+      "max_score": 2.0,
+      "penalty": 1.75,
+      "score": 0.25
+    },
+    {
+      "category": "best_practices",
+      "weight": 0.2,
+      "max_score": 2.0,
+      "penalty": 0.4,
+      "score": 1.6
+    },
+    {
+      "category": "readability",
+      "weight": 0.1,
+      "max_score": 1.0,
+      "penalty": 0.2,
+      "score": 0.8
+    }
+  ],
+  "feedback_items": [
+    {
+      "criterion_id": "syntax_6",
+      "category": "syntax",
+      "question": "Existe apenas um evento inicial na piscina?",
+      "element": "diagrama",
+      "applied_penalty": 0.2,
+      "feedback": "**Onde está o problema:** O diagrama tem apenas um evento inicial explícito, \"Necessidade de contratação\", e isso está correto. O ponto de atenção é a tarefa \"Selecionar candidato juntamente com o RH\", que não recebe nenhum fluxo de entrada. Ao mesmo tempo, \"Realizar entrevista técnica\" não tem fluxo de saída. O trecho do processo a partir da seleção fica solto e funciona, na prática, como um segundo ponto de partida sem evento.\n\n**Por que isso importa:** Em BPMN, um processo deve começar em um ponto claro. Toda atividade que não seja o início precisa ser alcançada por algum fluxo de sequência. Sem essa conexão, o modelo deixa de dizer quando a seleção acontece e o que a dispara. Quem lê o diagrama não consegue seguir o caminho do candidato desde a entrevista até a oferta. O fluxo de \"Selecionar candidato juntamente com o RH\" até \"Enviar oferta ao candidato\" e o laço da recusa ficam desligados do restante do processo.\n\n**Como corrigir:** Crie um fluxo de sequência de \"Realizar entrevista técnica\" para \"Selecionar candidato juntamente com o RH\". Assim o caminho fica contínuo: triagem, entrevista comportamental, entrevista técnica, seleção, oferta. Mantenha \"Necessidade de contratação\" como único evento inicial. Depois, confira se não restou nenhuma outra tarefa sem entrada, além da primeira atividade ligada ao início."
+    },
+    {
+      "criterion_id": "syntax_7",
+      "category": "syntax",
+      "question": "Evento de término estabelecido quando o fluxo é interrompido por alguma inconsistência ou em algum fluxo alternativo?",
+      "element": "diagrama",
+      "applied_penalty": 0.2,
+      "feedback": "O problema está em dois ramos que terminam sem um evento de fim. A tarefa **\"Realizar entrevista técnica\"** não tem nenhum fluxo de saída, então o fluxo para ali sem chegar a lugar algum. Já o ramo \"Descartado\" do gateway **\"Resultado da triagem\"** termina em **\"Candidato eliminado\"**, que está modelado como tarefa e também não tem saída. O único evento de término do diagrama é o que vem depois de \"Realizar integração e treinamentos\", e ele está sem nome.\n\nIsso importa porque o evento de fim indica que aquele caminho do processo acabou e qual foi o resultado. Sem ele, o leitor não sabe se o fluxo foi interrompido por engano, se faltou uma conexão ou se o desfecho é mesmo esse. No caso da entrevista técnica, a falta de ligação deixa o processo \"travado\": a tarefa \"Selecionar candidato juntamente com o RH\" não recebe fluxo de entrada de nenhum lugar, e a etapa de seleção fica desconectada das entrevistas. No caso do candidato eliminado, uma tarefa sem saída deixa o fim do ramo ambíguo.\n\nPara corrigir, ligue \"Realizar entrevista técnica\" a \"Selecionar candidato juntamente com o RH\". Assim o fluxo segue de forma contínua até a oferta. Depois, substitua a tarefa \"Candidato eliminado\" por um evento de fim, por exemplo \"Candidato descartado\", ligado ao fluxo \"Descartado\" do gateway. Por fim, dê um nome ao evento de fim existente, como \"Funcionário integrado\", para diferenciar os desfechos do processo."
+    },
+    {
+      "criterion_id": "syntax_11",
+      "category": "syntax",
+      "question": "O tipo de cada evento está correto?",
+      "element": "eventos",
+      "applied_penalty": 0.2,
+      "feedback": "**Onde está o erro:** No ramo \"Descartado\" do gateway \"Resultado da triagem\", o desfecho foi modelado como uma tarefa chamada \"Candidato eliminado\". Essa tarefa não tem fluxo de saída, então o caminho termina sem um evento de fim. Além disso, o diagrama tem só três eventos: o início \"Necessidade de contratação\", o intermediário \"Resposta recebida\" e um evento final sem nome, depois de \"Realizar integração e treinamentos\". Esse evento final é o único término explícito do processo.\n\n**Por que é um problema:** Tarefas representam trabalho executado por um ator, enquanto eventos representam algo que acontece, como o início, um marco ou o término de um caminho. \"Candidato eliminado\" é um resultado, não uma atividade do RH. Ao modelá-lo como tarefa, o fluxo fica \"pendurado\", sem indicar que aquele caminho termina ali. Isso deixa ambíguo se o processo acaba ou se falta alguma etapa. O evento final sem nome também não diz qual resultado o processo alcançou.\n\n**Como corrigir:** Substitua a tarefa \"Candidato eliminado\" por um evento de fim simples na raia de Recursos Humanos, ligado ao fluxo \"Descartado\" e nomeado \"Candidato descartado na triagem\". Dê também um nome ao evento final que vem depois de \"Realizar integração e treinamentos\", por exemplo \"Novo funcionário integrado\". Assim o diagrama mostra os dois desfechos possíveis do processo, com cada caminho terminando em um evento de fim."
+    },
+    {
+      "criterion_id": "semantics_1",
+      "category": "semantics",
+      "question": "Todas as tarefas estão sendo conectadas com o restante do processo por meio dos objetos de conexão?",
+      "element": "diagrama",
+      "applied_penalty": 0.75,
+      "feedback": "**Onde está o erro:** a tarefa \"Selecionar candidato juntamente com o RH\" não tem nenhum fluxo de entrada. Ela só tem um fluxo de saída, para \"Enviar oferta ao candidato\". O fluxo do processo termina em \"Realizar entrevista técnica\", que não está ligada a nenhuma outra atividade. Há ali uma quebra na sequência.\n\n**Por que isso é um problema:** em BPMN, cada tarefa precisa estar ligada ao restante do processo por fluxos de sequência, para que se possa seguir o caminho do início ao fim. Sem fluxo de entrada, a seleção nunca é ativada. Na prática, o processo \"para\" depois da entrevista técnica. Toda a parte final fica inalcançável a partir do evento inicial \"Necessidade de contratação\": a oferta, o gateway \"Resultado da proposta\", a integração e o laço de \"Selecionar outro candidato\". O diagrama deixa de representar o que o enunciado descreve, que é a avaliação pós-entrevistas feita pelo RH e pelo gestor.\n\n**Como corrigir:** acrescente um fluxo de sequência saindo de \"Realizar entrevista técnica\" e chegando em \"Selecionar candidato juntamente com o RH\". Assim, a sequência fica: entrevista comportamental → entrevista técnica → seleção do candidato → envio da oferta. Depois de criar a conexão, percorra o diagrama com o dedo, do evento inicial até o final, para conferir que nenhuma tarefa ficou isolada."
+    },
+    {
+      "criterion_id": "semantics_2",
+      "category": "semantics",
+      "question": "Todas as tarefas possuem apenas um fluxo de saída?",
+      "element": "diagrama",
+      "applied_penalty": 0.75,
+      "feedback": "**Onde está o erro:** Duas tarefas do seu diagrama ficam sem nenhum fluxo de saída. \"Realizar entrevista técnica\" recebe o fluxo da entrevista comportamental, mas dela não sai nada. Com isso, a tarefa \"Selecionar candidato juntamente com o RH\" fica desconectada, pois só tem fluxo de saída para \"Enviar oferta ao candidato\" e nenhum de entrada. A outra é \"Candidato eliminado\", que recebe o fluxo \"Descartado\" do gateway \"Resultado da triagem\" e também termina sem saída.\n\n**Por que é um problema:** Em BPMN, cada tarefa deve ter um fluxo de saída que indique o que acontece depois. Sem ele, o processo \"trava\" ali, e quem lê não sabe se a execução termina ou se falta uma etapa. No seu caso, o caminho do candidato aprovado nunca chega à seleção e à oferta, então a parte final do processo (oferta, integração) fica inalcançável a partir do início. Já \"Candidato eliminado\" descreve um estado final, não uma atividade de trabalho. Modelá-lo como tarefa é o que gera o problema de saída ausente.\n\n**Como corrigir:** (1) Crie um fluxo de \"Realizar entrevista técnica\" para \"Selecionar candidato juntamente com o RH\". Assim a sequência fica contínua: entrevista comportamental, entrevista técnica, seleção, oferta, resultado da proposta. (2) Troque \"Candidato eliminado\" por um evento de fim, que pode ter o mesmo nome ou algo como \"Candidato descartado\". Eventos de fim não precisam de fluxo de saída, então o ramo \"Descartado\" termina corretamente. Depois, confira se cada tarefa restante tem exatamente um fluxo saindo e se as bifurcações ficam só nos gateways."
+    },
+    {
+      "criterion_id": "semantics_3",
+      "category": "semantics",
+      "question": "Todas as tarefas representam ações? (há ausência de tarefa que representa um resultado?)",
+      "element": "tarefas",
+      "applied_penalty": 0.25,
+      "feedback": "Não foi possível gerar o feedback detalhado deste item. Avaliação registrada: 'Candidato eliminado' names a result or state and not an action, and the exercise describes it as an event. Nao_cumprido is well-supported. It shares a root cause with syntax_11."
+    },
+    {
+      "criterion_id": "best_practices_1",
+      "category": "best_practices",
+      "question": "Evento de início e fim possuem rótulo?",
+      "element": "diagrama",
+      "applied_penalty": 0.2,
+      "feedback": "Não foi possível gerar o feedback detalhado deste item. Avaliação registrada: The end event idv55pArqXxb has no label, so the criterion is unmet. The evidence is direct."
+    },
+    {
+      "criterion_id": "best_practices_6",
+      "category": "best_practices",
+      "question": "O nome da piscina corresponde ao nome do processo?",
+      "element": "piscina",
+      "applied_penalty": 0.2,
+      "feedback": "Não foi possível gerar o feedback detalhado deste item. Avaliação registrada: The pool title is empty, while the process is 'Recrutamento e Seleção'. The criterion is clearly unmet."
+    },
+    {
+      "criterion_id": "readability_4",
+      "category": "readability",
+      "question": "Todos os elementos estão conectados?",
+      "element": "diagrama",
+      "applied_penalty": 0.2,
+      "feedback": "Não foi possível gerar o feedback detalhado deste item. Avaliação registrada: Path analysis confirms disconnected elements and dead ends, so the criterion is unmet as modeled. The root cause is a single missing link between 'Realizar entrevista técnica' and 'Selecionar candidato juntamente com o RH', and it overlaps with semantics_1 and semantics_2."
+    }
+  ],
+  "strengths": [
+    "O conector “fluxo de sequência” está sendo utilizado apenas entre raias?",
+    "Os desvios (Gateway) estão sendo conectados pelo conector fluxo de sequência (linha constante)?",
+    "Evento de início foi inserido para cada piscina?",
+    "Evento final foi inserido para cada piscina?",
+    "Os desvios (Gateway) possuem mais de um fluxo?",
+    "Cada raia possui o seu respectivo responsável?",
+    "As tarefas estão associadas a apenas uma raia?",
+    "As tarefas esperadas para o processo foram modeladas?",
+    "Os atores esperados para o processo foram modelados?",
+    "Os eventos esperados foram modelados?",
+    "Os gateways esperados para o processo foram modelados?",
+    "Os desvios (Gateway) exclusivos possuem rótulo com a decisão a ser tomada?",
+    "Os gateways possuem uma convergência quando aplicável?",
+    "As tarefas possuem um substantivo e estão no infinitivo?",
+    "As descrições das tarefas estão escritas com uma descrição breve e objetiva?",
+    "Os nomes das tarefas não estão escritas em forma de siglas ou abreviaturas?",
+    "As tarefas redundantes foram excluídas?"
+  ],
+  "student_report": "\n\n## Pontos a melhorar (complemento)\n\n<!-- criterio:syntax_6 -->\n### Existe apenas um evento inicial na piscina?\n\n**Onde está o problema:** O diagrama tem apenas um evento inicial explícito, \"Necessidade de contratação\", e isso está correto. O ponto de atenção é a tarefa \"Selecionar candidato juntamente com o RH\", que não recebe nenhum fluxo de entrada. Ao mesmo tempo, \"Realizar entrevista técnica\" não tem fluxo de saída. O trecho do processo a partir da seleção fica solto e funciona, na prática, como um segundo ponto de partida sem evento.\n\n**Por que isso importa:** Em BPMN, um processo deve começar em um ponto claro. Toda atividade que não seja o início precisa ser alcançada por algum fluxo de sequência. Sem essa conexão, o modelo deixa de dizer quando a seleção acontece e o que a dispara. Quem lê o diagrama não consegue seguir o caminho do candidato desde a entrevista até a oferta. O fluxo de \"Selecionar candidato juntamente com o RH\" até \"Enviar oferta ao candidato\" e o laço da recusa ficam desligados do restante do processo.\n\n**Como corrigir:** Crie um fluxo de sequência de \"Realizar entrevista técnica\" para \"Selecionar candidato juntamente com o RH\". Assim o caminho fica contínuo: triagem, entrevista comportamental, entrevista técnica, seleção, oferta. Mantenha \"Necessidade de contratação\" como único evento inicial. Depois, confira se não restou nenhuma outra tarefa sem entrada, além da primeira atividade ligada ao início.\n\n<!-- criterio:syntax_7 -->\n### Evento de término estabelecido quando o fluxo é interrompido por alguma inconsistência ou em algum fluxo alternativo?\n\nO problema está em dois ramos que terminam sem um evento de fim. A tarefa **\"Realizar entrevista técnica\"** não tem nenhum fluxo de saída, então o fluxo para ali sem chegar a lugar algum. Já o ramo \"Descartado\" do gateway **\"Resultado da triagem\"** termina em **\"Candidato eliminado\"**, que está modelado como tarefa e também não tem saída. O único evento de término do diagrama é o que vem depois de \"Realizar integração e treinamentos\", e ele está sem nome.\n\nIsso importa porque o evento de fim indica que aquele caminho do processo acabou e qual foi o resultado. Sem ele, o leitor não sabe se o fluxo foi interrompido por engano, se faltou uma conexão ou se o desfecho é mesmo esse. No caso da entrevista técnica, a falta de ligação deixa o processo \"travado\": a tarefa \"Selecionar candidato juntamente com o RH\" não recebe fluxo de entrada de nenhum lugar, e a etapa de seleção fica desconectada das entrevistas. No caso do candidato eliminado, uma tarefa sem saída deixa o fim do ramo ambíguo.\n\nPara corrigir, ligue \"Realizar entrevista técnica\" a \"Selecionar candidato juntamente com o RH\". Assim o fluxo segue de forma contínua até a oferta. Depois, substitua a tarefa \"Candidato eliminado\" por um evento de fim, por exemplo \"Candidato descartado\", ligado ao fluxo \"Descartado\" do gateway. Por fim, dê um nome ao evento de fim existente, como \"Funcionário integrado\", para diferenciar os desfechos do processo.\n\n<!-- criterio:syntax_11 -->\n### O tipo de cada evento está correto?\n\n**Onde está o erro:** No ramo \"Descartado\" do gateway \"Resultado da triagem\", o desfecho foi modelado como uma tarefa chamada \"Candidato eliminado\". Essa tarefa não tem fluxo de saída, então o caminho termina sem um evento de fim. Além disso, o diagrama tem só três eventos: o início \"Necessidade de contratação\", o intermediário \"Resposta recebida\" e um evento final sem nome, depois de \"Realizar integração e treinamentos\". Esse evento final é o único término explícito do processo.\n\n**Por que é um problema:** Tarefas representam trabalho executado por um ator, enquanto eventos representam algo que acontece, como o início, um marco ou o término de um caminho. \"Candidato eliminado\" é um resultado, não uma atividade do RH. Ao modelá-lo como tarefa, o fluxo fica \"pendurado\", sem indicar que aquele caminho termina ali. Isso deixa ambíguo se o processo acaba ou se falta alguma etapa. O evento final sem nome também não diz qual resultado o processo alcançou.\n\n**Como corrigir:** Substitua a tarefa \"Candidato eliminado\" por um evento de fim simples na raia de Recursos Humanos, ligado ao fluxo \"Descartado\" e nomeado \"Candidato descartado na triagem\". Dê também um nome ao evento final que vem depois de \"Realizar integração e treinamentos\", por exemplo \"Novo funcionário integrado\". Assim o diagrama mostra os dois desfechos possíveis do processo, com cada caminho terminando em um evento de fim.\n\n<!-- criterio:semantics_1 -->\n### Todas as tarefas estão sendo conectadas com o restante do processo por meio dos objetos de conexão?\n\n**Onde está o erro:** a tarefa \"Selecionar candidato juntamente com o RH\" não tem nenhum fluxo de entrada. Ela só tem um fluxo de saída, para \"Enviar oferta ao candidato\". O fluxo do processo termina em \"Realizar entrevista técnica\", que não está ligada a nenhuma outra atividade. Há ali uma quebra na sequência.\n\n**Por que isso é um problema:** em BPMN, cada tarefa precisa estar ligada ao restante do processo por fluxos de sequência, para que se possa seguir o caminho do início ao fim. Sem fluxo de entrada, a seleção nunca é ativada. Na prática, o processo \"para\" depois da entrevista técnica. Toda a parte final fica inalcançável a partir do evento inicial \"Necessidade de contratação\": a oferta, o gateway \"Resultado da proposta\", a integração e o laço de \"Selecionar outro candidato\". O diagrama deixa de representar o que o enunciado descreve, que é a avaliação pós-entrevistas feita pelo RH e pelo gestor.\n\n**Como corrigir:** acrescente um fluxo de sequência saindo de \"Realizar entrevista técnica\" e chegando em \"Selecionar candidato juntamente com o RH\". Assim, a sequência fica: entrevista comportamental → entrevista técnica → seleção do candidato → envio da oferta. Depois de criar a conexão, percorra o diagrama com o dedo, do evento inicial até o final, para conferir que nenhuma tarefa ficou isolada.\n\n<!-- criterio:semantics_2 -->\n### Todas as tarefas possuem apenas um fluxo de saída?\n\n**Onde está o erro:** Duas tarefas do seu diagrama ficam sem nenhum fluxo de saída. \"Realizar entrevista técnica\" recebe o fluxo da entrevista comportamental, mas dela não sai nada. Com isso, a tarefa \"Selecionar candidato juntamente com o RH\" fica desconectada, pois só tem fluxo de saída para \"Enviar oferta ao candidato\" e nenhum de entrada. A outra é \"Candidato eliminado\", que recebe o fluxo \"Descartado\" do gateway \"Resultado da triagem\" e também termina sem saída.\n\n**Por que é um problema:** Em BPMN, cada tarefa deve ter um fluxo de saída que indique o que acontece depois. Sem ele, o processo \"trava\" ali, e quem lê não sabe se a execução termina ou se falta uma etapa. No seu caso, o caminho do candidato aprovado nunca chega à seleção e à oferta, então a parte final do processo (oferta, integração) fica inalcançável a partir do início. Já \"Candidato eliminado\" descreve um estado final, não uma atividade de trabalho. Modelá-lo como tarefa é o que gera o problema de saída ausente.\n\n**Como corrigir:** (1) Crie um fluxo de \"Realizar entrevista técnica\" para \"Selecionar candidato juntamente com o RH\". Assim a sequência fica contínua: entrevista comportamental, entrevista técnica, seleção, oferta, resultado da proposta. (2) Troque \"Candidato eliminado\" por um evento de fim, que pode ter o mesmo nome ou algo como \"Candidato descartado\". Eventos de fim não precisam de fluxo de saída, então o ramo \"Descartado\" termina corretamente. Depois, confira se cada tarefa restante tem exatamente um fluxo saindo e se as bifurcações ficam só nos gateways.\n\n<!-- criterio:semantics_3 -->\n### Todas as tarefas representam ações? (há ausência de tarefa que representa um resultado?)\n\nNão foi possível gerar o feedback detalhado deste item. Avaliação registrada: 'Candidato eliminado' names a result or state and not an action, and the exercise describes it as an event. Nao_cumprido is well-supported. It shares a root cause with syntax_11.\n\n<!-- criterio:best_practices_1 -->\n### Evento de início e fim possuem rótulo?\n\nNão foi possível gerar o feedback detalhado deste item. Avaliação registrada: The end event idv55pArqXxb has no label, so the criterion is unmet. The evidence is direct.\n\n<!-- criterio:best_practices_6 -->\n### O nome da piscina corresponde ao nome do processo?\n\nNão foi possível gerar o feedback detalhado deste item. Avaliação registrada: The pool title is empty, while the process is 'Recrutamento e Seleção'. The criterion is clearly unmet.\n\n<!-- criterio:readability_4 -->\n### Todos os elementos estão conectados?\n\nNão foi possível gerar o feedback detalhado deste item. Avaliação registrada: Path analysis confirms disconnected elements and dead ends, so the criterion is unmet as modeled. The root cause is a single missing link between 'Realizar entrevista técnica' and 'Selecionar candidato juntamente com o RH', and it overlaps with semantics_1 and semantics_2.\n\n## Resultado (oficial)\n\n| Categoria | Peso | Penalidade | Nota | Máximo |\n|---|---|---|---|---|\n| syntax | 30% | -0.60 | 2.40 | 3.00 |\n| proposal | 20% | -0.00 | 2.00 | 2.00 |\n| semantics | 20% | -1.75 | 0.25 | 2.00 |\n| best_practices | 20% | -0.40 | 1.60 | 2.00 |\n| readability | 10% | -0.20 | 0.80 | 1.00 |\n\n**Nota final: 7.05 / 10**"
+}
