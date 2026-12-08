@@ -2,7 +2,7 @@
 
 > **Documento vivo.** Contexto e justificativas em [CONTEXT.md](CONTEXT.md) (os códigos R*n* e P*n* apontam para as seções 5 e 7 de lá). Ao concluir, iniciar ou descobrir uma tarefa, **atualize este arquivo no mesmo commit**.
 >
-> Última atualização: 2026-11-18 — B11 concluído; B16 e B17 adicionados.
+> Última atualização: 2026-12-08 — épico EC (módulo de modelo de contexto) e B18 adicionados.
 
 **Estados:** `[ ]` a fazer · `[~]` em andamento · `[x]` concluído · `[?]` bloqueado por pergunta em aberto
 
@@ -111,6 +111,19 @@ A interface é o instrumento de medida da pesquisa.
 - [ ] **B93 (P1)** Ensaio completo com diagramas do corpus antes de 2027.1.
 
 ---
+
+## EC — Módulo de modelo de contexto (disciplina Contexto Computacional)
+
+Branch `feat/modelo-contexto`. Módulo `agents/context/`, ligado por `--contexto on` (padrão `off` = comportamento anterior).
+
+- [x] **BC1** Modelo de contexto: `ContextoExercicio`, `ContextoArtefato`, `QoC`, `PacoteContexto` (`agents/context/modelo.py`).
+- [x] **BC2** Aquisição: elevação do JSON Lucidchart (papéis, tipo de fluxo, piscinas colapsadas, classes não BPMN) e QoC calculada da entrada (`aquisicao.py`).
+- [x] **BC3** Raciocínio: regras RC1–RC6 aplicadas no Agente 1 antes do caminho original (`raciocinio.py`). Mitiga R4 (P1–P5 comparados com o exercício) e parte de R8 (BP3, L4, SI6).
+- [x] **BC4** Disseminação: `BPMNContext.json` e seção de contexto no prompt do Agente 2; observações marcadas com a regra de origem (parte de R6c).
+- [x] **BC5** Metadados do exercício P1 (`evaluation/dataset/contexto/P1.json`) e testes (`agents/context/test_context.py`).
+- [x] **BC6** Medição antes × depois contra o gabarito (`evaluation/contexto/`).
+- [ ] **BC7 (P1)** Metadados de contexto para os demais exercícios do corpus (Fase 0 da pesquisa). Sem eles, as regras RC5 não se aplicam.
+- [ ] **B18 (P0)** `claude-sonnet-4-5` foi aposentado em 2026-11-30; modelos novos recusam `temperature`. Definir o modelo padrão no `.env.example` e decidir se `LLM_OMIT_TEMPERATURE=1` vira padrão.
 
 ## Concluído
 

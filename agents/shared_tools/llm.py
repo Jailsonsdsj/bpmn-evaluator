@@ -101,8 +101,16 @@ def get_chat_model(
         # Forwarded to the integration (ChatOpenAI / ChatOllama accept base_url),
         # so a local OpenAI-compatible server or a remote Ollama host can be used.
         kwargs["base_url"] = base_url
-    if temperature is not None:
+    # Modelos mais novos (ex.: claude-sonnet-5-5) recusam o parâmetro temperature.
+    # LLM_OMIT_TEMPERATURE=1 deixa de enviá-lo; o padrão continua enviando (comportamento anterior).
+    omit_temperature = os.getenv("LLM_OMIT_TEMPERATURE", "").strip().lower() in ("1", "true", "yes")
+    if temperature is not None and not omit_temperature:
         kwargs["temperature"] = temperature
+    # LLM_MAX_TOKENS aumenta o limite de saída quando a chamada não define um. Com o padrão
+    # da integração (4096 no Anthropic), a resposta do Agente 2 para 38 critérios pode vir
+    # truncada, e os últimos critérios recebem confiança 0,001 (sinalização artificial).
+    if max_tokens is None and os.getenv("LLM_MAX_TOKENS", "").strip():
+        max_tokens = int(os.environ["LLM_MAX_TOKENS"])
     if max_tokens is not None:
         kwargs["max_tokens"] = max_tokens
     kwargs.update(overrides)

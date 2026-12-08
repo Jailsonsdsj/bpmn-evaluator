@@ -2,7 +2,7 @@
 
 > **Documento vivo.** Leia antes de qualquer tarefa neste repositório. Ao terminar uma tarefa que mude o estado descrito aqui (arquitetura, decisões, o que funciona, riscos, perguntas respondidas), **atualize este arquivo e o [BACKLOG.md](BACKLOG.md) no mesmo commit**. Regras de manutenção no fim do arquivo.
 >
-> Última atualização: 2026-11-16 — diagnóstico inicial da transição MVP → versão final.
+> Última atualização: 2026-12-08 — módulo de modelo de contexto (`agents/context/`, branch `feat/modelo-contexto`).
 
 ---
 
@@ -80,6 +80,15 @@ main.py  (subprocessos em sequência; estado em arquivos JSON em evaluation/resu
 - Os demais passam por heurísticas de palavra-chave em `agent.py`; a maioria termina em `nao_avaliado`.
 - **Só funciona com o JSON bruto do LucidChart.** As regras estruturais leem `pages[].items.shapes/lines`.
 - O único uso de LLM no caminho do Agente 1 é o leitor de imagem/PDF (`diagram/reader.py`, SDK `anthropic` direto), que converte para o esquema simplificado — e esse esquema não alimenta as regras estruturais (ver R3).
+
+### Módulo de modelo de contexto (`agents/context/`, opcional)
+
+- Ligado por `--contexto on` em `main.py` e no Agente 1 (padrão `off`: comportamento idêntico ao anterior, verificado por teste).
+- **Aquisição:** eleva o JSON Lucidchart a `ContextoArtefato` (papel BPMN de cada elemento, fluxo de sequência × mensagem por `contains.lines`, piscinas colapsadas, `UMLEndBlock` como evento provável, texto solto como anotação) e calcula a `QoC` da entrada (posição, raia por elemento, subtipo de tarefa e gateway). Lê os metadados do exercício (`evaluation/dataset/contexto/P1.json`).
+- **Raciocínio:** regras determinísticas RC1–RC6 decidem o status de critérios antes do caminho original: RC1 observabilidade (L1–L3, L5, BP9, SI9, SI10, SI15, SE4 → `nao_avaliado` com motivo de QoC); RC5 contexto do exercício (P1–P5, BP6, SI11, SE3); RC6 caminhos no grafo de sequência (SI6, SI7, BP3, L4); RC2–RC4 entram pela visão estrutural entregue ao resolvedor original.
+- **Disseminação:** `BPMNContext.json` ao lado das evidências; o Agente 2 recebe o resumo no prompt (`--context`). Não muda status, penalidade nem limiar. Observações decididas pelo contexto começam com `[Modelo de contexto · RCn]`.
+- Só há metadados do exercício P1. As regras RC5 dependem de metadados por exercício (Fase 0).
+- `claude-sonnet-4-5` foi aposentado em 2026-11-30 e modelos novos recusam `temperature`: `LLM_OMIT_TEMPERATURE=1` deixa de enviá-lo (B18).
 
 ### Agente 2 — Validador (`agents/agent2_evaluator/`)
 
@@ -159,7 +168,7 @@ A proposta usa concordância entre múltiplas execuções. O MVP usa a confianç
 **R3 — Acoplamento ao LucidChart.**
 As regras estruturais só leem o export bruto do LucidChart. Testado em 2026-11-16: o diagrama de exemplo no esquema simplificado documentado no CLAUDE.md produz 22 `nao_aplicavel` e 4 `nao_cumprido` falsos (P1, P2, P3, P5 — 1,6 ponto de penalidade indevida). Diagramas vindos do leitor de imagem/PDF caem no mesmo caminho. A proposta pede XML BPMN + imagem.
 
-**R4 — Critérios de proposta dão `cumprido` sem comparar com o enunciado.**
+**R4 — Critérios de proposta dão `cumprido` sem comparar com o enunciado.** (Mitigado com `--contexto on` para exercícios que têm metadados; sem o módulo, continua valendo.)
 P1, P2, P3 e P5 são marcados `cumprido` se existir *qualquer* tarefa, ator, evento ou gateway. P5 é um dos itens mais pesados (0,6). É um falso negativo estrutural: um diagrama sem os gateways esperados passa. Fere o princípio de não afirmar com convicção o que não foi verificado.
 
 **R5 — Erro que não é percebido nunca chega ao humano.**
