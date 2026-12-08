@@ -17,6 +17,13 @@ from agents.agent1_analyst.preprocessing import (
     classify_events,
     resolve_structural_criteria,
 )
+from agents.context import avaliar as avaliar_contexto
+from agents.context import carregar_exercicio, construir_pacote, visao_estrutural
+from agents.context.modelo import PacoteContexto
+
+# Critérios semiestruturais cujo resolvedor estrutural passa a valer quando o contexto
+# confirma que a propriedade é observável (rótulos de gateway e de fluxo estão na entrada).
+_SEMI_ESTRUTURAIS_OBSERVAVEIS = {"BP2"}
 
 
 @dataclass(frozen=True)
@@ -30,8 +37,16 @@ class Criterion:
 class Agent1Analyst:
     """Agent 1: maps checklist criteria to BPMN evidence."""
 
-    def __init__(self) -> None:
+    def __init__(self, usar_contexto: bool = False, exercicio_path: str | Path | None = None) -> None:
+        """usar_contexto liga o módulo de modelo de contexto (agents/context).
+
+        Com ele desligado, o comportamento é idêntico ao do protótipo anterior (linha de base).
+        exercicio_path aponta para os metadados do exercício (ex.: evaluation/dataset/contexto/P1.json).
+        """
         self.logger = structlog.get_logger(self.__class__.__name__)
+        self.usar_contexto = usar_contexto
+        self.exercicio = carregar_exercicio(exercicio_path) if (usar_contexto and exercicio_path) else None
+        self.pacote: PacoteContexto | None = None
 
     def run(self, payload: dict[str, Any], enunciado: str | None = None) -> list[BPMNEvidence]:
         """Runs the mapper from in-memory payload."""
@@ -52,9 +67,17 @@ class Agent1Analyst:
         # normalization strips them, so structural criteria can be resolved
         # deterministically without any LLM call.
         shapes, lines = self._extract_lucidchart_data(raw_diagram)
+        self.pacote = None
+        if self.usar_contexto and shapes:
+            # Módulo de contexto: eleva o JSON bruto e entrega ao resolvedor uma visão
+            # sem piscinas colapsadas e anotações, só com fluxos de sequência (RC2-RC4).
+            self.pacote = construir_pacote(raw_diagram, self.exercicio)
+            shapes, lines, event_map_ctx = visao_estrutural(self.pacote, shapes, lines)
+            self.logger.info("agent1.context_built", anomalias=len(self.pacote.artefato.anomalias),
+                             alertas_qoc=len(self.pacote.qoc.alertas), exercicio=bool(self.exercicio))
         connectivity = build_connectivity_map(shapes, lines)
         lane_map = build_lane_map(shapes)
-        event_map = classify_events(shapes, connectivity)
+        event_map = event_map_ctx if self.pacote else classify_events(shapes, connectivity)
         self.logger.info(
             "agent1.preprocessing_done",
             shapes=len(shapes),
@@ -285,6 +308,19 @@ class Agent1Analyst:
         tipo = criterion.raw.get("tipo_avaliacao", "interpretativo")
         code = criterion.raw.get("code", "")
 
+        # Módulo de contexto: as regras RC1, RC3, RC5 e RC6 decidem antes do caminho original.
+        if self.pacote is not None and code:
+            resultado = avaliar_contexto(code, self.pacote)
+            if resultado is not None:
+                return self._build_evidence(
+                    criterion,
+                    status=resultado.status,
+                    element=resultado.elemento,
+                    observation=f"[Modelo de contexto · {resultado.regra}] {resultado.observacao}",
+                )
+            if code in _SEMI_ESTRUTURAIS_OBSERVAVEIS:
+                tipo = "estrutural"
+
         # Structural criteria: resolved deterministically — no heuristics, no LLM.
         if tipo == "estrutural" and code and shapes is not None:
             status, obs = resolve_structural_criteria(
@@ -294,6 +330,9 @@ class Agent1Analyst:
                 event_map or {},
                 shapes,
             )
+            if self.pacote is not None and code in _SEMI_ESTRUTURAIS_OBSERVAVEIS:
+                obs = ("[Modelo de contexto · RC1] Rótulos de gateway e de fluxo são observáveis nesta entrada; "
+                       f"verificação estrutural: {obs}")
             return self._build_evidence(
                 criterion,
                 status=status,

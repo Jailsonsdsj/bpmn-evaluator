@@ -1,0 +1,37 @@
+{
+ "id_exercicio": "P1",
+ "processo": "Recrutamento e Seleção",
+ "fonte": "evaluation/dataset/P1-Instruções.txt (enunciado do exercício). Metadados escritos a partir do enunciado; termos são radicais, comparados como prefixo de palavra, sem acento.",
+ "notas": [
+  "A contratação formal ('procede-se com a contratação') não é listada como atividade própria: no enunciado ela se confunde com a integração do novo funcionário.",
+  "O candidato aparece no enunciado só como destinatário da oferta; por isso não é ator obrigatório."
+ ],
+ "termos_processo": ["recrut", "selec", "contrat"],
+ "tipos_elemento_esperados": ["tarefas", "eventos", "piscina e raias dos atores", "gateways"],
+ "atores": [
+  {"nome": "Gestor do departamento", "termos": [["gestor"]]},
+  {"nome": "Recursos Humanos", "termos": [["rh"], ["recurs", "human"]]}
+ ],
+ "atividades": [
+  {"nome": "Enviar pedido de contratação", "termos": [["pedido"], ["solicit"]]},
+  {"nome": "Reunir com o gestor para detalhar o perfil", "termos": [["reun"], ["perfil"], ["detalh"]]},
+  {"nome": "Divulgar a vaga", "termos": [["divulg"], ["anunci"], ["public", "vaga"]]},
+  {"nome": "Triar os currículos", "termos": [["triag"], ["tria", "curricul"]]},
+  {"nome": "Entrevistar os candidatos", "termos": [["entrevist"]]},
+  {"nome": "Selecionar o candidato", "termos": [["selecion"], ["escolh", "candidat"]]},
+  {"nome": "Enviar a oferta", "termos": [["ofert"], ["propost"]]},
+  {"nome": "Considerar o próximo candidato", "termos": [["outro", "candidat"], ["segundo"], ["proximo", "candidat"]]},
+  {"nome": "Integrar e treinar o novo funcionário", "termos": [["integr"], ["treina"]]}
+ ],
+ "eventos": [
+  {"nome": "Necessidade de contratação", "papel": "inicio", "termos": [["necessidad"]]},
+  {"nome": "Resposta do candidato à oferta", "papel": "intermediario", "termos": [["respost"]]},
+  {"nome": "Candidato descartado na triagem", "papel": "fim_alternativo", "termos": [["elimin"], ["descart"], ["reprovad"]]},
+  {"nome": "Funcionário contratado e integrado", "papel": "fim", "termos": [["integrad"], ["contratad"], ["admitid"]]}
+ ],
+ "decisoes": [
+  {"nome": "Resultado da triagem", "termos": [["triag"], ["curricul"]]},
+  {"nome": "Aceite da oferta", "termos": [["propost"], ["ofert"], ["aceit"]]}
+ ],
+ "objetos": []
+}

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 from agents.agent2_evaluator.evaluator import Agent2Evaluator, build_output
@@ -40,6 +41,12 @@ def _parse_args() -> argparse.Namespace:
         default=_DEFAULT_OUTPUT_PATH,
         help=f"Path for BPMNAssessment output JSON (default: {_DEFAULT_OUTPUT_PATH})",
     )
+    parser.add_argument(
+        "--context",
+        type=Path,
+        default=None,
+        help="BPMNContext.json gerado pelo Agente 1 com o módulo de contexto ligado (opcional).",
+    )
     return parser.parse_args()
 
 
@@ -54,8 +61,9 @@ def main() -> None:
     print(f"  Evidence items : {len(evidence_list)}")
 
     print("\nRunning full Agent 2 pipeline (load -> plan -> loop -> serialize)...")
+    contexto = json.loads(args.context.read_text(encoding="utf-8")) if args.context else None
     evaluator = Agent2Evaluator()
-    assessments = evaluator.run(evidence_list, checklist_path, output_path)
+    assessments = evaluator.run(evidence_list, checklist_path, output_path, contexto=contexto)
 
     output = build_output(assessments, evaluator.iteration_log)
 

@@ -360,6 +360,23 @@ def _build_evaluation_prompt(evidence_list: list[BPMNEvidence], plan: str) -> st
     return "\n".join(lines)
 
 
+def build_context_section(contexto: dict[str, Any]) -> str:
+    """Seção do prompt com o modelo de contexto (disseminação do contexto ao Agente 2)."""
+    return "\n".join([
+        "CONTEXT MODEL (deterministic, produced before Agent 1 mapped the criteria):",
+        json.dumps(contexto, ensure_ascii=False, indent=1),
+        "",
+        "How to use it:",
+        "- Observations tagged '[Modelo de contexto · RCx]' were decided by deterministic rules over this",
+        "  context (exercise metadata, sequence-flow paths, input quality). Validate them against the",
+        "  facts they cite; they are not keyword guesses.",
+        "- 'nao_avaliado' justified by QoC (a property absent from the input format, listed in qoc.alertas)",
+        "  is a known limit of the input, not perceptual uncertainty: confirm it with the confidence the",
+        "  QoC fact deserves. The human reviewer still sees these items as not evaluated.",
+        "- Observations without the tag come from the original keyword heuristics: keep being conservative.",
+    ])
+
+
 def _build_critique_prompt(
     weak: list[BPMNAssessment],
     evidence_by_id: dict[str, BPMNEvidence],
@@ -466,11 +483,14 @@ class Agent2Evaluator:
         evidence_list: list[BPMNEvidence],
         checklist_path: str | Path,
         output_path: str | Path | None = None,
+        contexto: dict[str, Any] | None = None,
     ) -> list[BPMNAssessment]:
         """Execute the full Agent 2 pipeline and return final assessments.
 
         Steps: load checklist → generate plan → reflection loop → flag → serialize.
         Writes JSON output to output_path when provided.
+        contexto: resumo do PacoteContexto (agents/context), quando o módulo de contexto está ligado.
+        Entra no prompt de avaliação; não muda status, penalidade nem limiar.
         """
         from agents.agent2_evaluator.loaders import load_checklist
         from agents.agent2_evaluator.planning import generate_analysis_plan
@@ -492,6 +512,9 @@ class Agent2Evaluator:
 
         plan = generate_analysis_plan(evidence_list)
         self.logger.info("agent2.plan_generated", plan_length=len(plan))
+        if contexto:
+            plan = build_context_section(contexto) + "\n\n" + plan
+            self.logger.info("agent2.context_attached")
 
         assessments, self.iteration_log = _reflect_loop(
             evidence_list, checklist, plan, client, model, threshold, max_iterations

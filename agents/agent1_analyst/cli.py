@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 import re
 from typing import Sequence
@@ -27,6 +28,18 @@ def build_parser() -> argparse.ArgumentParser:
         "--output",
         type=str,
         help="Diretório opcional para salvar a saída (arquivo fixo: BPMNEvidence.json).",
+    )
+    parser.add_argument(
+        "--contexto",
+        choices=["on", "off"],
+        default="off",
+        help="Liga o módulo de modelo de contexto (padrão: off, comportamento da linha de base).",
+    )
+    parser.add_argument(
+        "--exercicio",
+        type=str,
+        default=None,
+        help="Metadados do exercício para o contexto (ex.: evaluation/dataset/contexto/P1.json).",
     )
     parser.add_argument(
         "--interactive",
@@ -200,7 +213,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Erro: {exc}")
         return 2
 
-    agent = Agent1Analyst()
+    agent = Agent1Analyst(usar_contexto=args.contexto == "on", exercicio_path=args.exercicio)
     enunciado_path = getattr(args, "enunciado", None)
     try:
         evidences = agent.run_from_files(diagram_path, checklist_path, enunciado_path=enunciado_path)
@@ -220,6 +233,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         output_file.parent.mkdir(parents=True, exist_ok=True)
         output_file.write_text(payload, encoding="utf-8")
         print(f"Saída salva em: {output_file}")
+        if agent.pacote is not None:
+            ctx_file = output_file.with_name("BPMNContext.json")
+            ctx_file.write_text(json.dumps(agent.pacote.resumo(), ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"Contexto salvo em: {ctx_file}")
     else:
         print(payload)
 
