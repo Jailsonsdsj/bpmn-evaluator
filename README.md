@@ -134,9 +134,9 @@ OPENAI_API_KEY=not-needed
 
 ```bash
 python main.py \
-  --diagram evaluation/dataset/NOTOK_1.json \
+  --diagram evaluation/dataset/P1-NOTP1-OK_1.json \
   --checklist evaluation/dataset/Checklist.csv \
-  --enunciado evaluation/dataset/Instruções.txt \
+  --enunciado evaluation/dataset/P1-Instruções.txt \
   --output evaluation/results/
 ```
 
@@ -152,9 +152,9 @@ First create your `.env` (see [Configure environment variables](#4-configure-env
 
 ```bash
 docker compose -f docker/docker-compose.yml run --rm pipeline \
-  --diagram evaluation/dataset/NOTOK_1.json \
+  --diagram evaluation/dataset/P1-NOTP1-OK_1.json \
   --checklist evaluation/dataset/Checklist.csv \
-  --enunciado evaluation/dataset/Instruções.txt \
+  --enunciado evaluation/dataset/P1-Instruções.txt \
   --output evaluation/results/
 ```
 
@@ -169,7 +169,7 @@ Each agent also has its own compose service (`agent1`, `agent2`, `agent3`) for r
 ```bash
 # Agent 1 — writes evaluation/results/BPMNEvidence.json
 docker compose -f docker/docker-compose.yml run --rm agent1 \
-  --diagram evaluation/dataset/NOTOK_1.json \
+  --diagram evaluation/dataset/P1-NOTP1-OK_1.json \
   --checklist evaluation/dataset/Checklist.csv \
   --output evaluation/results/BPMNEvidence.json
 
@@ -181,8 +181,8 @@ docker compose -f docker/docker-compose.yml run --rm agent2 \
 
 # Agent 3 — reads assessment, writes evaluation/results/BPMNFeedback.json
 docker compose -f docker/docker-compose.yml run --rm agent3 \
-  --diagram evaluation/dataset/NOTOK_1.json \
-  --enunciado evaluation/dataset/Instruções.txt \
+  --diagram evaluation/dataset/P1-NOTP1-OK_1.json \
+  --enunciado evaluation/dataset/P1-Instruções.txt \
   --assessment evaluation/results/BPMNAssessment.json \
   --output evaluation/results/BPMNFeedback.json
 ```

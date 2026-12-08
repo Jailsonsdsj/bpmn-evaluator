@@ -5,6 +5,21 @@
 
 ---
 
+## READ FIRST — living project state (mandatory)
+
+This repository is moving from the course MVP to the final master's-research version. The rest of this file describes the **MVP** and is partly out of date.
+
+- [docs/CONTEXT.md](docs/CONTEXT.md) — current state: what the code really does, what is ready, risks, open questions, decisions.
+- [docs/BACKLOG.md](docs/BACKLOG.md) — work items and their status.
+
+**Rules for every agent and contributor:**
+
+1. Read both files before starting any task.
+2. **Always update them in the same commit as your change**: mark backlog items started/done, add newly discovered tasks, and rewrite any part of CONTEXT.md your change made untrue. Follow the maintenance rules at the end of each file.
+3. Where this file and `docs/CONTEXT.md` disagree about the final version, `docs/CONTEXT.md` wins.
+
+---
+
 ## Problem context
 
 The Business Process Management (BPM) course at CIn-UFPE produced ~223 manual evaluations of BPMN diagrams between 2022.2 and 2024.2. This volume creates two problems documented empirically:

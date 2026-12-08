@@ -33,8 +33,8 @@ CLI — exemplos
 Executar localmente (usa arquivos já gerados pelos agentes anteriores):
 
 ```bash
-python -m agents.agent3_feedback --diagram evaluation/dataset/OK_1.json \
-  --enunciado evaluation/dataset/Instruções.txt \
+python -m agents.agent3_feedback --diagram evaluation/dataset/P1-OK_1.json \
+  --enunciado evaluation/dataset/P1-Instruções.txt \
   --assessment evaluation/results/BPMNAssessment.json \
   --output evaluation/results/
 ```
@@ -47,8 +47,8 @@ docker compose -f docker/docker-compose.yml build --no-cache
 
 # Rodar somente o Agent 3 (monta volumes para evaluation/)
 docker compose -f docker/docker-compose.yml run --rm agent3 \
-  --diagram evaluation/dataset/OK_1.json \
-  --enunciado evaluation/dataset/Instruções.txt \
+  --diagram evaluation/dataset/P1-OK_1.json \
+  --enunciado evaluation/dataset/P1-Instruções.txt \
   --assessment evaluation/results/BPMNAssessment.json \
   --output evaluation/results/
 ```

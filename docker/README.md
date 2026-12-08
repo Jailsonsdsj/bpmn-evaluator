@@ -19,7 +19,7 @@ Run against specific files (same flags as `main.py`):
 docker compose -f docker/docker-compose.yml run --rm pipeline \
   --diagram evaluation/dataset/diagram_001.json \
   --checklist "evaluation/dataset/Checklist completo - Modelagem 1 - Básico.csv" \
-  --enunciado evaluation/dataset/Instruções.txt \
+  --enunciado evaluation/dataset/P1-Instruções.txt \
   --output evaluation/results/
 ```
 
@@ -53,7 +53,7 @@ Agent 3 — Feedback Generator (reads assessment, writes `BPMNFeedback.json`):
 ```bash
 docker compose -f docker/docker-compose.yml run --rm agent3 \
   --diagram evaluation/dataset/diagram_001.json \
-  --enunciado evaluation/dataset/Instruções.txt \
+  --enunciado evaluation/dataset/P1-Instruções.txt \
   --assessment evaluation/results/BPMNAssessment.json \
   --output evaluation/results/BPMNFeedback.json
 ```
